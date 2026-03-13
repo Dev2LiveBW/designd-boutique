@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atelier Design Lab</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ba129e",
+                        "background-light": "#f8f6f8",
+                        "background-dark": "#21111f",
+                        "clay": "#8e5a4e",
+                        "okavango": "#1a3a3a",
+                        "carbon": "#121212",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass {
+            background: rgba(186, 18, 158, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(186, 18, 158, 0.1);
+        }
+        .glow-subtle {
+            box-shadow: 0 0 20px rgba(186, 18, 158, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen selection:bg-primary/30">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between px-6 py-4 border-b border-primary/10 sticky top-0 z-50 glass">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">deployed_code</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight uppercase">Atelier</h2>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</button>
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center max-w-5xl mx-auto w-full px-4 pt-8 pb-32">
+<!-- Hero / 3D Canvas Placeholder -->
+<div class="w-full text-center mb-8">
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter mb-2 bg-gradient-to-r from-white via-primary to-primary/50 bg-clip-text text-transparent">Design Lab</h1>
+<p class="text-slate-400 text-sm font-medium tracking-widest uppercase">The Masterpiece Interior</p>
+</div>
+<div class="relative w-full aspect-square md:aspect-video flex items-center justify-center mb-12">
+<!-- Glowing Aura -->
+<div class="absolute inset-0 bg-primary/5 rounded-full blur-3xl scale-75 animate-pulse"></div>
+<!-- Tee Mockup Placeholder -->
+<div class="relative z-10 w-full h-full flex items-center justify-center">
+<img class="max-h-full object-contain drop-shadow-[0_20px_50px_rgba(186,18,158,0.3)] filter brightness-90 contrast-110" data-alt="Minimalist high quality plain oversized black t-shirt mockup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc_1sitpNX4BDbHciLL3FSuabwK2uWv0LSVuXKZsaZvDBqPftXabCgEQNgn72HsKmjj4z1QLa_xL1DISiADKG7gLSISNbPwLHF_DbcjeDkxYOIEDhvq3XalaZlZj73wYzFdjhFCOGOt7FSdAo5ecNIb0i7xdNAwxzpwzGMhg4FDh5IvR4Ek_Mm-Lkmg_kDV2JAk73Jb_wAfAOQnMFxb0RzmVylH8eicwfUzutxJSG_uuf76sjR7eGZryoJeSIvO9LJ4Lkhhot1_A"/>
+</div>
+<!-- Floating Spec Indicators -->
+<div class="absolute top-4 left-4 glass p-3 rounded-xl flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary animate-ping"></div>
+<span class="text-xs font-bold tracking-widest uppercase opacity-80">300g Kalahari</span>
+</div>
+</div>
+<!-- Fabric Weight Selectors -->
+<div class="w-full max-w-lg mb-12">
+<h4 class="text-primary text-xs font-bold leading-normal tracking-[0.2em] mb-4 text-center uppercase">Select Fabric Weight</h4>
+<div class="flex gap-3 p-1 glass rounded-2xl glow-subtle">
+<label class="flex-1 cursor-pointer group">
+<input class="hidden peer" name="weight" type="radio"/>
+<div class="flex flex-col items-center justify-center py-4 rounded-xl transition-all peer-checked:bg-primary peer-checked:text-white text-slate-400 hover:bg-primary/5">
+<span class="material-symbols-outlined mb-1">waves</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">160g Limpopo</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer group">
+<input class="hidden peer" name="weight" type="radio"/>
+<div class="flex flex-col items-center justify-center py-4 rounded-xl transition-all peer-checked:bg-primary peer-checked:text-white text-slate-400 hover:bg-primary/5">
+<span class="material-symbols-outlined mb-1">air</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">210g Delta</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer group">
+<input checked="" class="hidden peer" name="weight" type="radio"/>
+<div class="flex flex-col items-center justify-center py-4 rounded-xl transition-all peer-checked:bg-primary peer-checked:text-white text-slate-400 hover:bg-primary/5">
+<span class="material-symbols-outlined mb-1">landscape</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">300g Kalahari</span>
+</div>
+</label>
+</div>
+</div>
+<!-- AI Vision Prompt -->
+<div class="w-full max-w-2xl px-4">
+<div class="relative">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/50 to-transparent blur-lg opacity-20"></div>
+<div class="relative glass rounded-2xl p-2 flex items-center gap-4">
+<div class="pl-4 text-primary">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<input class="bg-transparent border-none focus:ring-0 text-slate-100 flex-1 py-4 text-lg font-light placeholder:text-slate-500" placeholder="What is your bold vision?" type="text"/>
+<button class="bg-primary hover:bg-primary/80 text-white px-6 py-3 rounded-xl font-bold text-sm transition-all uppercase tracking-wider">
+                            Generate
+                        </button>
+</div>
+</div>
+</div>
+<!-- Color Palette Section -->
+<div class="mt-12 flex flex-col items-center gap-6">
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-500">Boutique Palette</p>
+<div class="flex gap-4">
+<button class="group flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-clay border-2 border-transparent group-hover:border-primary transition-all p-1">
+<div class="w-full h-full rounded-full ring-2 ring-black/20 ring-inset"></div>
+</div>
+<span class="text-[9px] uppercase font-medium opacity-60">Moshupa Clay</span>
+</button>
+<button class="group flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-okavango border-2 border-primary transition-all p-1">
+<div class="w-full h-full rounded-full ring-2 ring-black/20 ring-inset"></div>
+</div>
+<span class="text-[9px] uppercase font-bold text-primary">Okavango Deep</span>
+</button>
+<button class="group flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-carbon border-2 border-transparent group-hover:border-primary transition-all p-1">
+<div class="w-full h-full rounded-full ring-2 ring-black/20 ring-inset"></div>
+</div>
+<span class="text-[9px] uppercase font-medium opacity-60">Carbon Black</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Floating Dock Navigation -->
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50">
+<div class="glass px-6 py-3 rounded-full flex items-center gap-8 glow-subtle shadow-2xl border-white/5">
+<button class="flex flex-col items-center gap-1 group text-primary">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">content_cut</span>
+<span class="text-[9px] font-bold tracking-widest uppercase">Cut</span>
+</button>
+<div class="w-px h-8 bg-primary/20"></div>
+<button class="flex flex-col items-center gap-1 group text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">palette</span>
+<span class="text-[9px] font-bold tracking-widest uppercase">Color</span>
+</button>
+<div class="w-px h-8 bg-primary/20"></div>
+<button class="flex flex-col items-center gap-1 group text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">draw</span>
+<span class="text-[9px] font-bold tracking-widest uppercase">Art</span>
+</button>
+<div class="w-px h-8 bg-primary/20"></div>
+<button class="flex flex-col items-center gap-1 group text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">layers</span>
+<span class="text-[9px] font-bold tracking-widest uppercase">Fabrics</span>
+</button>
+</div>
+</nav>
+<!-- Botswana Boutique Elements Decor -->
+<div class="fixed bottom-0 right-0 p-8 pointer-events-none opacity-20">
+<div class="text-xs font-mono rotate-90 origin-bottom-right uppercase tracking-[0.5em]">
+                Inspired by Botswana • Atelier Lab 2024
+            </div>
+</div>
+</div>
+</body></html>

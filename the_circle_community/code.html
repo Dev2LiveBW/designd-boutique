@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ba129e",
+                        "background-light": "#f8f6f8",
+                        "background-dark": "#21111f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(180px, auto);
+            gap: 1.5rem;
+        }
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 640px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .hover-inspect:hover .inspect-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 md:px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<span class="material-symbols-outlined text-3xl">adjust</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-[-0.015em]">Designd.</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Campaigns</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Creators</a>
+<a class="text-primary text-sm font-bold leading-normal border-b-2 border-primary" href="#">The Circle</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 md:gap-8">
+<label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden">
+<div class="text-slate-400 flex border-none bg-slate-200 dark:bg-primary/10 items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-slate-200 dark:bg-primary/10 placeholder:text-slate-500 px-4 pl-2 text-sm font-normal" placeholder="Find creators..." value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+</button>
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-xl">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-10">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">Live Bold</span>
+<h1 class="text-4xl md:text-6xl font-black tracking-tighter text-slate-900 dark:text-white">THE CIRCLE</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-4 max-w-lg text-lg">An elite ecosystem of creators defining the next frontier of high-end editorial drops.</p>
+</div>
+<div class="flex gap-4 border-b border-primary/20 pb-2 overflow-x-auto whitespace-nowrap">
+<a class="text-primary font-bold text-sm" href="#">ALL DROPS</a>
+<a class="text-slate-400 font-medium text-sm hover:text-primary transition-colors" href="#">FEATURED</a>
+<a class="text-slate-400 font-medium text-sm hover:text-primary transition-colors" href="#">UPCOMING</a>
+<a class="text-slate-400 font-medium text-sm hover:text-primary transition-colors" href="#">ARCHIVE</a>
+</div>
+</div>
+<!-- Bento Grid Content -->
+<div class="bento-grid">
+<!-- Featured Large Drop -->
+<div class="col-span-1 md:col-span-2 row-span-2 group relative overflow-hidden rounded-xl bg-slate-200 dark:bg-primary/5 hover-inspect">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Editorial fashion photography with high contrast lighting" style="background-image: linear-gradient(to top, rgba(33, 17, 31, 0.9), transparent), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCQmob-rPJl4DP6C4n6tqAkxlyPvD_g-PYuucGK3sCexphwQlNoLDh7Ts9gDdgymM2RFKgKzmwxZIExUNUz-6z2gEbzM7LyiMH47Bmg00VYTNBn0sOaY3y8FQ_TTL0kjulWFrrR8qqqKQyskFxPSyoXz-6ywrCCp8X8Dgi1hhFBzfZ67EYRHHRMxN7cKLpB1-joFsSkUW0lRQNQ0cz6BEeMp-CP681g58zGxJTxL_TOK45yw7sm5xlnVIVekFNV0XnY83-DxF8FCg');"></div>
+<div class="absolute inset-0 flex flex-col justify-end p-8 z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="px-2 py-1 bg-primary text-white text-[10px] font-bold rounded uppercase">Limited Drop</span>
+<span class="text-primary font-mono text-xs">V.001</span>
+</div>
+<h3 class="text-3xl font-black text-white mb-2 leading-none uppercase">Apex Silhouette</h3>
+<p class="text-slate-300 text-sm font-mono mb-6 uppercase tracking-wider">BWP 649.99 | 300g HEAVYWEIGHT</p>
+<div class="w-full h-[2px] bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%]"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] text-slate-400 uppercase font-bold">Production Progress</span>
+<span class="text-[10px] text-primary uppercase font-bold">75% SOLD</span>
+</div>
+</div>
+<!-- Inspect Overlay -->
+<div class="inspect-overlay absolute inset-0 bg-primary/90 opacity-0 transition-opacity duration-300 z-20 flex flex-col items-center justify-center p-12 text-center backdrop-blur-sm pointer-events-none">
+<span class="material-symbols-outlined text-5xl text-white mb-4">format_quote</span>
+<p class="text-2xl font-bold text-white italic">"Defined by Simplicity"</p>
+<p class="text-white/70 mt-4 text-sm uppercase tracking-widest">— MARCUS REED</p>
+</div>
+</div>
+<!-- Side Card 1 -->
+<div class="col-span-1 row-span-1 group relative overflow-hidden rounded-xl bg-slate-200 dark:bg-primary/5 hover-inspect">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Minimalist monochromatic outfit on abstract background" style="background-image: linear-gradient(to top, rgba(33, 17, 31, 0.8), transparent), url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPyyEtGJTJx-iYkvr45b65FhegraqZ0cs-JpVa1R0M5qKWlgtQFGxVsXCRJTM6K4DMNjdgev-T_eDqqbOWghOpAxkatzkTPUBfdmXc4GKmZ-TJrVYLUjasmvwEstVctr59QvJBzkuz78nHGh_coY0GvNrUIdhenj4fPJt0WtGuKbp4TgcJPobvixMRCwouqCo_8bt0hQQlJ0CLrRH95h-11YrBCgQNX8E0EUivEzC7RXEOSPbaMzkDq8YGaIpAeshAyH7Cm8-h6w');"></div>
+<div class="absolute inset-0 flex flex-col justify-end p-6 z-10">
+<h4 class="text-xl font-bold text-white mb-1 uppercase">Void Series</h4>
+<p class="text-primary font-mono text-xs mb-4">BWP 420.00</p>
+<div class="w-full h-[1px] bg-primary"></div>
+</div>
+<div class="inspect-overlay absolute inset-0 bg-primary/95 opacity-0 transition-opacity duration-300 z-20 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+<p class="text-lg font-bold text-white italic">"Embrace the Absence"</p>
+</div>
+</div>
+<!-- Creator Card -->
+<div class="col-span-1 row-span-1 bg-primary/20 rounded-xl p-6 flex flex-col justify-between border border-primary/30">
+<div class="flex justify-between items-start">
+<div class="size-12 rounded-full border-2 border-primary p-0.5 overflow-hidden bg-background-dark">
+<img class="w-full h-full object-cover rounded-full" data-alt="Portrait of a modern creator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbjuvarhXUQVnj_in4LavHLi88-PrygTBjCvjh6pLl_GugOj9qrdRt3UEfAv8LKDSuw6yu-MpNJk4IF5FKuEGeVnt3eSBnidQMb9Wg7SIwxNwpe3FEfQ6KNPAMxNRCHVS_5UEXLkJxytjwvLWMXrqPIKoOHo6qdn6Hc9auWg3MBDeU5m2ZvzC9hxnPgGan2ZHu9_9PmPaX18LInamNsoaqXxMxk3goa8zdTvdYLh3L1g04vuOASLetaFWJMYfmNyhmBUWKyEku9w"/>
+</div>
+<span class="material-symbols-outlined text-primary">verified</span>
+</div>
+<div>
+<p class="text-primary font-mono text-[10px] uppercase mb-1">Creator Profile</p>
+<h4 class="text-lg font-bold text-slate-900 dark:text-white">REED STUDIO</h4>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-2 line-clamp-2">Exploring the intersection of luxury utility and digital nostalgia.</p>
+</div>
+<button class="w-full py-2 bg-primary text-white text-[10px] font-black uppercase tracking-widest rounded mt-4 hover:bg-primary/80 transition-colors">Join Circle</button>
+</div>
+<!-- Side Card 2 -->
+<div class="col-span-1 row-span-1 group relative overflow-hidden rounded-xl bg-slate-200 dark:bg-primary/5 hover-inspect">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Modern architectural abstract textures" style="background-image: linear-gradient(to top, rgba(33, 17, 31, 0.8), transparent), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBGalTRPVst_9YbrAG_kpli5huucK5dGbFegyijDLJZJNraZjUcqoTY64BZMVE1vt7Dmh7_53MpVFvJDDqJTZpnnkoWcBFWhtGMK2lcLGWwoQ6UQGZR1BgblNWqPkgUeBIslj-r3AQN1DUtF7loINvFsU-e-5j9hK4eBrxyXGeMEpoG-emAzNoTiAPhw5hc-9k-v_s8b_WG9hENW_XwZ7hyZsjpKRkWNyhsWrRk837bk3xDbP__eksQj5A4a9vhZL93hGOi87sg3g');"></div>
+<div class="absolute inset-0 flex flex-col justify-end p-6 z-10">
+<h4 class="text-xl font-bold text-white mb-1 uppercase">Concrete</h4>
+<p class="text-primary font-mono text-xs mb-4">BWP 890.00</p>
+<div class="w-full h-[1px] bg-primary"></div>
+</div>
+<div class="inspect-overlay absolute inset-0 bg-primary/95 opacity-0 transition-opacity duration-300 z-20 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+<p class="text-lg font-bold text-white italic">"Structure over Form"</p>
+</div>
+</div>
+<!-- Stats Card Small -->
+<div class="col-span-1 row-span-1 bg-slate-900 dark:bg-black p-6 rounded-xl flex flex-col justify-center border border-primary/20">
+<div class="text-primary text-4xl font-black font-mono">24.8K</div>
+<div class="text-slate-500 text-[10px] uppercase font-bold tracking-widest mt-1">Global Members</div>
+<div class="mt-6 flex -space-x-3">
+<div class="size-8 rounded-full border-2 border-black bg-slate-800 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Community member avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXCPbl2vojCusXG7BpgyoHRouTesani63NOXszAsbu92Yqp1WNECoVC78cKsOaduMPZ2EciKeEWxMBa9LynKG7LD3XhvABFN_l_dkEUTYNkk8Ks28ys7O-LMeUX6A3ETNDFvrL1xm7Ai2aDUHtVnX38o1NoF9eskLp_kkHnS7YSLVBJYWVfl-sODl1l8mRDlP5PP46PDhWizz6r_T0o4J3D74MM8WAQPdiBFPm6CP5NlRtJsT_vXPizhbfKbLglPx725ln4Gp9Kg"/>
+</div>
+<div class="size-8 rounded-full border-2 border-black bg-slate-800 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Community member avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAURcKqY7l2ExQoJ6BR0Gc1rH3VtrmdYr8hAQ9bT4HUla7jKBh9kQT2Oz65luXFITgZACj6t41KsYenffoB8hePJu8EoRmcycHbp58VxL70JmPtw-sT4rpd41iC36wtWjSUJ-4lt9izBt273F14s4KZ8ZJU5HSMbaCjr74ZpM2L2sGQ5EINVlGhpEywMziELet137kgVTC0IVmkK-PN2-R__trmHUZ3x9kPhFUFETp_gYu0FFcwZ3uQk7e_o_QppzcIHO8G-t4dWQ"/>
+</div>
+<div class="size-8 rounded-full border-2 border-black bg-slate-800 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Community member avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRIZHtbo03V3M5heCMMu4kAJsyb4dAb3d-8IapbY8sS_0hzoYevhifzuBNRtMtLbomyONLj2jawi0hNKyp7SG3HQ9hvI_9IjldR7near-yTTEurdEqvqOwXG9aG3I5-izA8GC7pRAL1gS6mws83920cqKnb7BaXcOvhQNCzTsMh6wbx8pqdnZ2uiW5xztW93PE1c9_mcT_nyXBeJG1G0u_9qfAlj0n56CkJHiZk47Jz77HKsQXkhxC5F4c-OjvNPH9XuepHQrswA"/>
+</div>
+<div class="size-8 rounded-full border-2 border-black bg-primary text-[10px] flex items-center justify-center font-bold">+21k</div>
+</div>
+</div>
+<!-- Landscape Call to Action Drop -->
+<div class="col-span-1 md:col-span-2 row-span-1 group relative overflow-hidden rounded-xl bg-slate-200 dark:bg-primary/5">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Wide shot of premium editorial clothing rack" style="background-image: linear-gradient(to right, rgba(33, 17, 31, 0.95), rgba(33, 17, 31, 0.4)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuAxmSYrLrsSk55FDYwpeINMVVwCs2JOOtqo4feXGEuIiM2OXxyl9-uumeLJWotKJ9q2ToOxulBBhq3Af0zxE7HkqOWFr_kaFnbRmZ8XKHXoUbT1ex1HEgXAt206Dy_sJqm6ou504kGONVkUzoosNQUxb2PUqZc6o-zReKxhYxDiWPW23EgkjIW346yXz7CV8zWArBdnWz33DrO_dNx-TuY9lrTVHE0YRII5qzT7Fld4l1T-65fzl1KFuuZg2H1E5qmzRnxf5MoLBA');"></div>
+<div class="absolute inset-0 flex flex-col justify-center p-8 z-10 max-w-sm">
+<h3 class="text-2xl font-black text-white mb-4 uppercase">Archive Access</h3>
+<p class="text-slate-400 text-xs mb-6">Gain exclusive access to the vault. Vaulted drops never return. Membership required.</p>
+<div class="flex gap-4">
+<button class="px-4 py-2 bg-primary text-white text-[10px] font-bold uppercase tracking-widest rounded hover:bg-primary/80 transition-all">Request Entry</button>
+<button class="px-4 py-2 border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest rounded hover:bg-white hover:text-black transition-all">View Rules</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Filter/Navigation -->
+<footer class="mt-16 pt-10 border-t border-primary/10 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-500 text-xs font-medium uppercase tracking-widest">
+<div class="flex items-center gap-8">
+<a class="hover:text-primary transition-colors" href="#">Twitter</a>
+<a class="hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="hover:text-primary transition-colors" href="#">Discord</a>
+</div>
+<div class="flex items-center gap-2">
+<span>EST. 2024</span>
+<span class="text-primary">•</span>
+<span>DESIGND. PLATFORM</span>
+</div>
+</footer>
+</main>
+</div>
+</div>
+</body></html>
